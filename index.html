@@ -31,9 +31,21 @@
       </h1>
 
       <div class="game-area">
-        <div class="control-area"></div>
-        <div class="question-area"></div>
-        <button type="submit"></button>
+        <div class="control-area">
+            <button class="btn btn--big btn--green"> <i class="fa-solid fa-plus"></i></button>
+            <button class="btn btn--big btn--blue"><i class="fa-solid fa-minus"></i></button>
+            <button class="btn btn--big btn--yellow"><i class="fa-solid fa-xmark"></i></button>
+            <button class="btn btn--big btn--red"><i class="fa-solid fa-divide"></i></button>
+        </div>
+        <div class="question-area">
+            <span id="operand1">0</span>
+            <span id="operator">x</span>
+            <span id="operand2">0</span>
+            <span>=</span>
+            <p class="answer-message">Enter Answer:</p>
+            <input type="number" name="number" id="answer">
+        </div>
+        <button type="submit" class="btn btn--grey">Submit Answer</button>
       </div>
       <div class="score-area">
         <p class="scores">Correct Answers:  <span id="scores"></span></p>
@@ -42,5 +54,6 @@
     </main>
 
     <script src="assets/js/script.js"></script>
+    <script src="https://kit.fontawesome.com/5d4007c5b0.js"></script>
   </body>
 </html>
