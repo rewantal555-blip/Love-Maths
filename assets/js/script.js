@@ -1,4 +1,5 @@
-// 
+// wait for Dom finish loading before running game
+// Get buttons Elements and add EventListers to them
 document.addEventListener("DOMContentLoaded", function() {
     let buttons = document.getElementsByTagName("button");
     for(let button of buttons) {
@@ -12,8 +13,13 @@ document.addEventListener("DOMContentLoaded", function() {
         })
     }
 })
+/**The main game (loop), called when Script is first loaded and 
+ * after the user's answer has been processed 
+ */
 function runGame() {
-
+// Create two random operands (number) between 1 to 25
+let num1 = Math.floor(Math.random() * 25) + 1;
+let num2 = Math.floor(Math.random() * 25) + 1;
 }
 
 function CheckAnswer() {
