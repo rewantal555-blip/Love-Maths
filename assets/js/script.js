@@ -39,9 +39,10 @@ function CheckAnswer() {
  let isCorrect = userAnswer === calculatedAnswer[0];
  if(isCorrect) {
  alert("Hey, you got it right! :D");
+ incrementScore();
  } else {
     alert((`Aww, you answered ${userAnswer}. The correct answer was ${calculatedAnswer[0]}.`))
-
+incrementWrongAnswer();
  }
  runGame( calculatedAnswer[1]);
 }
@@ -59,9 +60,17 @@ function calculateCorrectAnswer() {
   }
 }
 
-function incrementScore() {}
+function incrementScore() {
+    let oldScore = parseInt(document.getElementById("scores").innerText);
+    document.getElementById("scores").innerText = ++oldScore;
 
-function incrementWrongAnswer() {}
+}
+
+function incrementWrongAnswer() {
+    let oldScore = parseInt(document.getElementById("incorrect").innerText);
+      document.getElementById("incorrect").innerText = ++oldScore;
+
+}
 
 function displayAdditionQuestion(operand1, operand2) {
   document.getElementById("operand1").textContent = operand1;
