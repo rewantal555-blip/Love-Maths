@@ -31,6 +31,9 @@ function runGame(gameType) {
  displayMultiplyQuestion(num1, num2);
   } else if (gameType === "subtract") {
      displaySubstractQuestion(num1, num2);
+  }
+  else if ( gameType === "division" ) {
+    displayDivisionQuestion(num1, num2);
   } else {
     alert("Unknown game type");
 
@@ -63,6 +66,8 @@ function calculateCorrectAnswer() {
     return[operand1 - operand2, "substract"];
   } else if (operator === "x") {
     return[operand1 * operand2,"multiply" ];
+  }else if (operator === "/") {
+    return[operand1 / operand2, "division"]
   } else {
     alert(` unimplemented operator ${operator}`);
     throw new Error(`Unimplemented operator: ${operator}. Aborting.`);
