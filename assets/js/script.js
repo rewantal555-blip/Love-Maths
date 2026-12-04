@@ -11,16 +11,26 @@ document.addEventListener("DOMContentLoaded", function () {
         //
         runGame(gameType);
       }
+
     });
   }
-  //
+  document.getElementById("answer-box").addEventListener("keydown", function(event){
+if (event.key === "Enter") {
+    CheckAnswer();
+}
+  })
+  //to Display Addition Game First
   runGame("addition");
+
   
 });
 /**The main game (loop), called when Script is first loaded and
  * after the user's answer has been processed
  */
 function runGame(gameType) {
+
+    document.getElementById("answer-box").value = "";
+     document.getElementById("answer-box").focus();
   // Create two random operands (number) between 1 to 25
   let num1 = Math.floor(Math.random() * 25) + 1;
   let num2 = Math.floor(Math.random() * 25) + 1;
@@ -37,7 +47,7 @@ function runGame(gameType) {
   } else {
     alert("Unknown game type");
 
-    throw new Error(`Unknown game type: ${gameType}. Aborting.`);
+    throw new Error(`Unknown game type: ${gameType}. Aborting!`);
   }
 }
 
@@ -70,7 +80,7 @@ function calculateCorrectAnswer() {
     return[operand1 / operand2, "division"]
   } else {
     alert(` unimplemented operator ${operator}`);
-    throw new Error(`Unimplemented operator: ${operator}. Aborting.`);
+    throw new Error(`Unimplemented operator: ${operator}. Aborting!`);
   }
 
 }
